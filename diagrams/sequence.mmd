@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as User
+ participant I as i18n.js
+ participant D as Dictionaries
+ participant P as DOM
+ participant S as localStorage
+ U->>I: Select language
+ I->>I: Validate code
+ I->>D: Read key
+ alt Missing key
+ D-->>I: English fallback
+ else Key present
+ D-->>I: Translation
+ end
+ I->>P: Update text and attributes
+ I->>S: Save preference (try/catch)
